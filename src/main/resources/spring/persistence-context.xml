@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        Persistence Context Configuration (Placeholder)
+        ===============================================================
+        Will configure:
+        1. Shared HikariDataSource reading credentials from application.properties
+        2. Hibernate ORM 6.x LocalSessionFactoryBean (or JPA EntityManagerFactory)
+           using Jakarta Persistence (jakarta.persistence.*) and scanning com.erp.entity
+        3. Spring JdbcTemplate backed by the same shared DataSource for reporting queries
+
+        CRITICAL SCHEMA RULE:
+        Always configure hibernate.hbm2ddl.auto = validate against smart_business_db.
+        Never use create, create-drop, or update.
+    -->
+
+    <!--
+        Placeholder: Shared HikariDataSource
+        <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+            <property name="driverClassName" value="${db.driver}" />
+            <property name="jdbcUrl" value="${db.url}" />
+            <property name="username" value="${db.username}" />
+            <property name="password" value="${db.password}" />
+            <property name="poolName" value="${hikari.poolName}" />
+            <property name="maximumPoolSize" value="${hikari.maximumPoolSize}" />
+            <property name="minimumIdle" value="${hikari.minimumIdle}" />
+        </bean>
+
+        Placeholder: JPA EntityManagerFactory with Hibernate 6.x provider
+        (or org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean in Spring 6)
+        <bean id="entityManagerFactory"
+              class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+            <property name="dataSource" ref="dataSource" />
+            <property name="packagesToScan" value="com.erp.entity" />
+            <property name="jpaVendorAdapter">
+                <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter" />
+            </property>
+            <property name="jpaProperties">
+                <props>
+                    <prop key="hibernate.dialect">${hibernate.dialect}</prop>
+                    <prop key="hibernate.hbm2ddl.auto">validate</prop>
+                    <prop key="hibernate.show_sql">${hibernate.show_sql}</prop>
+                    <prop key="hibernate.format_sql">${hibernate.format_sql}</prop>
+                </props>
+            </property>
+        </bean>
+
+        Placeholder: Shared Spring JdbcTemplate for reporting & aggregation queries
+        <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+            <property name="dataSource" ref="dataSource" />
+        </bean>
+    -->
+
+</beans>

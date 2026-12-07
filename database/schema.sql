@@ -1,0 +1,34 @@
+-- ============================================================================
+-- Smart Business Management System (ERP) - Schema Reference Placeholder
+-- Database: smart_business_db (MySQL 8)
+-- ============================================================================
+-- NOTE: The target database `smart_business_db` already exists.
+-- Do NOT execute destructive DDL or overwrite existing tables.
+-- Do NOT use Hibernate create / create-drop / update against this database.
+-- Use `hibernate.hbm2ddl.auto=validate` when persistence is configured.
+--
+-- Planned 23 tables in smart_business_db:
+--   1.  roles
+--   2.  users
+--   3.  audit_logs
+--   4.  employees
+--   5.  attendance
+--   6.  daily_reports
+--   7.  tasks
+--   8.  categories
+--   9.  products
+--   10. stock_movements
+--   11. customers
+--   12. suppliers
+--   13. sales
+--   14. sale_items
+--   15. sale_payments
+--   16. purchases
+--   17. purchase_items
+--   18. purchase_payments
+--   19. expense_categories
+--   20. expenses
+--   21. accounts
+--   22. journal_entries
+--   23. journal_entry_items
+-- ============================================================================

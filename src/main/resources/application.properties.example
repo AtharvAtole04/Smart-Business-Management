@@ -1,0 +1,32 @@
+# ==============================================================================
+# Smart Business Management System (ERP) - Configuration Template
+# Copy this file to application.properties (ignored by Git) and supply local values.
+# NEVER commit real database credentials or secrets to version control.
+# ==============================================================================
+
+# Database Connection (MySQL 8)
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/smart_business_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+db.username=CHANGE_ME_DB_USER
+db.password=CHANGE_ME_DB_PASSWORD
+
+# HikariCP Connection Pool Settings
+hikari.poolName=SmartBusinessHikariPool
+hikari.maximumPoolSize=15
+hikari.minimumIdle=5
+hikari.connectionTimeout=30000
+hikari.idleTimeout=600000
+hikari.maxLifetime=1800000
+
+# Hibernate ORM 6.x Settings
+# IMPORTANT: Always use 'validate' against the existing smart_business_db schema.
+# Never use create, create-drop, or update.
+hibernate.dialect=org.hibernate.dialect.MySQLDialect
+hibernate.hbm2ddl.auto=validate
+hibernate.show_sql=false
+hibernate.format_sql=true
+hibernate.jdbc.batch_size=25
+
+# Application Settings
+app.name=SmartBusinessManagement
+app.session.timeout.minutes=30

@@ -1,0 +1,7 @@
+-- ============================================================================
+-- Smart Business Management System (ERP) - Seed Data Placeholder
+-- Database: smart_business_db (MySQL 8)
+-- ============================================================================
+-- Placeholder file for future reference/demo seed scripts.
+-- Do NOT execute SQL commands or modify existing tables during skeleton setup.
+-- ============================================================================

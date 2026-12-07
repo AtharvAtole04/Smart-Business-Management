@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!--
+        Root Spring Application Context (Placeholder)
+        ===============================================================
+        Loaded by ContextLoaderListener in a later configuration phase.
+        Functional bean definitions and component scans will be wired
+        here once service, DAO, and persistence components are added.
+    -->
+
+    <!--
+        Placeholder: Property placeholder configuration
+        <context:property-placeholder location="classpath:application.properties" ignore-unresolvable="true" />
+    -->
+
+    <!--
+        Placeholder: Component scan for non-web Spring stereotypes
+        (Exclude @Controller / @ControllerAdvice, which belong in dispatcher-servlet.xml)
+        <context:component-scan base-package="com.erp">
+            <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller" />
+        </context:component-scan>
+    -->
+
+    <!--
+        Placeholder: Modular Spring XML imports
+        <import resource="classpath:spring/persistence-context.xml" />
+        <import resource="classpath:spring/transaction-context.xml" />
+    -->
+
+</beans>
