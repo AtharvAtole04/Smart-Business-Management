@@ -1,0 +1,14 @@
+<c:set var="canManage" value="${pageContext.request.isUserInRole('OWNER')}"/>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="${pageContext.request.contextPath}/">Smart Business</a>
+        <c:if test="${canManage}">
+            <a class="text-white me-auto px-3" href="${pageContext.request.contextPath}/users">Users</a>
+        </c:if>
+        <form method="post" action="${pageContext.request.contextPath}/logout" class="d-flex align-items-center gap-3">
+            <span class="text-white"><c:out value="${pageContext.request.remoteUser}"/></span>
+            <input type="hidden" name="_csrf" value="${_csrf.token}">
+            <button class="btn btn-outline-light btn-sm" type="submit">Sign out</button>
+        </form>
+    </div>
+</nav>

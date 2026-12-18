@@ -2,7 +2,36 @@
 
 Modular Monolithic Java EE / Jakarta EE 10 Enterprise Resource Planning (ERP) project skeleton built with **Java 17**, **Spring Framework 6.x**, **Hibernate ORM 6.x**, **Jakarta Servlets / JSP / JSTL**, and **MySQL 8** for **Apache Tomcat 10.1**.
 
-> **Status:** Initial project skeleton and Maven dependency structure only. Functional modules are pending architectural approval.
+> **Status:** Product and category management now require sign-in. Spring Security 6.5 handles email/password authentication, role checks, CSRF protection and logout.
+
+## Sign in for the first time
+
+1. Check the local database settings in `src/main/resources/application.properties`. The existing MySQL schema must include users, roles and audit_logs. The OWNER role must already exist.
+2. Run `mvn package` with Java 17, or use Eclipse **Run As → Maven build** with goal `package`. This runs the database connection test and builds the WAR.
+3. From PowerShell in the SmartBusinessManagement folder run `.\create-owner.cmd`. Enter the owner name, email and a unique password of at least 15 characters up to 72 UTF-8 bytes. The console hides the password. Setup reads the built configuration, hashes the password using BCrypt and only inserts into an empty users table. It cannot reset existing accounts.
+4. Refresh the Maven project in Eclipse and redeploy on Tomcat 10.1. Open `/SmartBusinessManagement/login` under your server URL. Use the deployed context name if it differs.
+
+## User management
+
+Sign in as an owner and select **Users** in the navigation bar. The directory at `/users` shows 10 accounts per page. Search by name or email, filter by role or status, and use **History** for the latest 50 authentication events per account.
+
+**Add user** creates an active account. Choose EMPLOYEE or ACCOUNTANT for read-only inventory access. Assign OWNER only to people who should be able to manage other accounts. Owners can update their own name and phone, but cannot change their own email, role or status.
+
+**Reset password** replaces the password immediately. Share a new password privately. No email is sent. Sessions using the old password are rejected on their next protected request. Account changes are recorded in `audit_logs` with the acting owner in `user_id` and the affected account in `record_id`.
+
+## Inventory permissions
+
+| Role | Browse, search and view inventory | Add, edit, deactivate and restore |
+| --- | --- | --- |
+| OWNER | Yes | Yes |
+| ACCOUNTANT | Yes | No |
+| EMPLOYEE | Yes | No |
+
+Read access includes purchase prices and inventory totals. Unlisted routes are denied by default. Update SecurityConfig and SecurityTest when adding modules. The JSP menu hides owner controls, and the server independently checks access. Every POST requires a CSRF token. Spring form tags include it automatically. Plain HTML forms include it explicitly.
+
+The existing web.xml sets a 30-minute idle timeout. Disabling an account or changing its role invalidates its session on the next protected request. Login, failed login and logout events go to audit_logs. Successful login updates users.last_login. If audit storage fails, the application logs a warning.
+
+Keep the WAR private because it can contain local database settings. Use HTTPS and configure secure session cookies and login rate limiting before exposing the application publicly.
 
 ---
 
@@ -11,7 +40,7 @@ Modular Monolithic Java EE / Jakarta EE 10 Enterprise Resource Planning (ERP) pr
 - **Presentation:** HTML5, CSS3, Bootstrap, JavaScript, JSP, JSTL 3.0, Expression Language (EL)
 - **Web & Core:** Java 17, Jakarta Servlets 6.0, Servlet Filters & Listeners, `HttpSession`, Spring Core, Spring Context, Spring Web MVC 6.x
 - **Persistence & Transactions:** Hibernate ORM 6.x, Jakarta Persistence (JPA 3.1), Spring ORM, Spring JDBC, Spring TX, HikariCP
-- **Validation & Security:** Jakarta Bean Validation 3.0, Hibernate Validator 8.x, BCrypt (`jbcrypt`)
+- **Validation & Security:** Jakarta Bean Validation 3.0, Hibernate Validator 8.x, Spring Security BCrypt
 - **Database:** MySQL 8 (`smart_business_db`)
 - **Logging & Testing:** SLF4J 2.x, Logback 1.5.x, JUnit 5
 - **Build & Runtime:** Maven (WAR packaging), Apache Tomcat 10.1, Eclipse IDE
